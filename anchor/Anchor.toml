@@ -17,3 +17,6 @@ wallet = "~/.config/solana/id.json"
 
 [scripts]
 test = "vitest"
+
+[test]
+startup_wait = 30000

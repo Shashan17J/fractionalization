@@ -1,16 +1,39 @@
 use anchor_lang::prelude::*;
 
+pub mod state;
+pub mod config;
+pub mod errors;
+pub mod utils;
+pub mod instructions;
+
+use instructions::*;
+
 declare_id!("JAVuBXeBZqXNtS73azhBDAoYaaAFfo4gWXoZe2e7Jf8H");
 
 #[program]
 pub mod fractionalizationskytrade {
     use super::*;
 
-    pub fn greet(_ctx: Context<Initialize>) -> Result<()> {
-        msg!("GM!");
-        Ok(())
+    // init config
+   pub fn initialize_config(
+        ctx: Context<InitializeConfig>,
+        buffer_len: u64,
+        window_seconds: u64,
+    ) -> Result<()> {
+        initialize_config::handler(ctx, buffer_len, window_seconds)
     }
-}
 
-#[derive(Accounts)]
-pub struct Initialize {}
+    // transfer hook
+    pub fn transfer_hook(
+        ctx: Context<TransferHook>,
+        instruction_data: Vec<u8>,
+    ) -> Result<()> {
+        transfer_hook::handler(ctx, instruction_data)
+    }
+
+    // reclaim
+    pub fn reclaim(ctx: Context<Reclaim>) -> Result<()> {
+        reclaim::handler(ctx)
+    }
+
+}
