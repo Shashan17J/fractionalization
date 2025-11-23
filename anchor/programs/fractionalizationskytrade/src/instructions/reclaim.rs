@@ -10,7 +10,7 @@ pub struct Reclaim<'info> {
     pub config: Account<'info, TWAPConfig>,
 }
 
-pub fn handler(ctx: Context<Reclaim>) -> Result<()> {
+pub fn reclaim_handler(ctx: Context<Reclaim>) -> Result<()> {
     let cfg = &ctx.accounts.config;
     let now = Clock::get()?.unix_timestamp;
 

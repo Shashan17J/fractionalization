@@ -17,7 +17,7 @@ pub struct TransferHook<'info> {
     pub payer: Signer<'info>,
 }
 
-pub fn handler(
+pub fn transfer_hook_handler(
     ctx: Context<TransferHook>,
     data: Vec<u8>,
 ) -> Result<()> {

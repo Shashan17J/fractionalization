@@ -20,7 +20,7 @@ pub mod fractionalizationskytrade {
         buffer_len: u64,
         window_seconds: u64,
     ) -> Result<()> {
-        initialize_config::handler(ctx, buffer_len, window_seconds)
+        initialize_config::initialize_config_handler(ctx, buffer_len, window_seconds)
     }
 
     // transfer hook
@@ -28,12 +28,12 @@ pub mod fractionalizationskytrade {
         ctx: Context<TransferHook>,
         instruction_data: Vec<u8>,
     ) -> Result<()> {
-        transfer_hook::handler(ctx, instruction_data)
+        transfer_hook::transfer_hook_handler(ctx, instruction_data)
     }
 
     // reclaim
     pub fn reclaim(ctx: Context<Reclaim>) -> Result<()> {
-        reclaim::handler(ctx)
+        reclaim::reclaim_handler(ctx)
     }
 
 }

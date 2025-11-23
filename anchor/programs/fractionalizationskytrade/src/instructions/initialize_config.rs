@@ -21,7 +21,7 @@ pub struct InitializeConfig<'info> {
     pub system_program: Program<'info, System>
 }
 
-pub fn handler(
+pub fn initialize_config_handler(
     ctx: Context<InitializeConfig>,
     buffer_len: u64,
     window_seconds: u64,

@@ -143,7 +143,7 @@ describe('fractionalizationskytrade', () => {
     console.log('Reclaim signature:', sig)
 
     // we can parse the logs to verify the "TWAP_FIXED" output. but for now i just ensure it executes successfully.
-    // The previous test verified the buffer content, so the TWAP calculation logic in the program.
+    // The previous test verified the buffer content.
     // relies on that buffer.
   })
 })
